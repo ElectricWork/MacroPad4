@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MACROPAD 4 設定ガイド | electricwork</title>
+<meta name="description" content="electricwork MACROPAD 4 のキー割り当て設定ガイド。インストール不要、ブラウザだけで設定できます。">
+<style>
+  :root {
+    --ink: #1f2328; --sub: #57606a; --line: #d8dee4; --bg: #f6f8fa; --card: #ffffff;
+    --accent: #1f6feb; --accent-soft: #ddf4ff; --warn: #9a6700; --warn-soft: #fff8c5;
+    --ok: #1a7f37; --ok-soft: #dafbe1; --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+    line-height: 1.75; font-size: 16px;
+  }
+  header { background: #24292f; color: #fff; padding: 28px 20px 24px; }
+  header .wrap { max-width: 760px; margin: 0 auto; }
+  header .brand { font-size: 13px; letter-spacing: .12em; opacity: .75; }
+  header h1 { margin: 4px 0 6px; font-size: 26px; line-height: 1.35; }
+  header p { margin: 0; opacity: .9; }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px 64px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; }
+  nav.toc b { display: block; margin-bottom: 4px; font-size: 14px; color: var(--sub); }
+  nav.toc ol { margin: 0; padding-left: 1.4em; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 8px; margin: 18px 0; }
+  h2 { font-size: 21px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 17px; margin: 20px 0 6px; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 12px; }
+  .steps > li { counter-increment: s; position: relative; padding: 0 0 16px 46px; }
+  .steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 15px;
+  }
+  .steps b.t { display: block; font-size: 16.5px; }
+  .note { border-radius: 8px; padding: 10px 14px; margin: 10px 0 16px; font-size: 15px; }
+  .note.info { background: var(--accent-soft); }
+  .note.warn { background: var(--warn-soft); color: #4d3800; }
+  .note.ok { background: var(--ok-soft); }
+  code, kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+    background: #eff1f3; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; white-space: nowrap;
+  }
+  kbd { background: #fff; box-shadow: inset 0 -1px 0 var(--line); }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 16px; font-size: 15px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; font-size: 13.5px; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700;
+    padding: 10px 18px; border-radius: 999px; margin: 4px 8px 4px 0;
+  }
+  .btn.ghost { background: #fff; color: var(--accent); border: 1.5px solid var(--accent); }
+  figure { margin: 8px 0 16px; text-align: center; }
+  figure svg { width: 100%; max-width: 560px; height: auto; }
+  figcaption { font-size: 13.5px; color: var(--sub); }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details[open] summary { margin-bottom: 6px; }
+  .preset h3 { margin-top: 14px; }
+  footer { text-align: center; color: var(--sub); font-size: 13px; padding: 24px 0; }
+  a { color: var(--accent); }
+  @media (max-width: 520px) { header h1 { font-size: 22px; } section { padding: 16px 14px 4px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">electricwork</div>
+    <h1>MACROPAD 4 設定ガイド</h1>
+    <p>インストール不要。パソコンのブラウザだけで、キーとノブの機能を自由に変えられます。</p>
+  </div>
+</header>
+
+<main>
+  <nav class="toc">
+    <b>目次</b>
+    <ol>
+      <li><a href="#start">まずは挿すだけ(初期設定)</a></li>
+      <li><a href="#setup">機能を変える(5分でできる設定)</a></li>
+      <li><a href="#combo">Ctrl+Z のような組み合わせキーを入れる</a></li>
+      <li><a href="#preset">用途別おすすめ設定</a></li>
+      <li><a href="#layer">応用:レイヤー(1台で4通り)</a></li>
+      <li><a href="#trouble">困ったときは</a></li>
+      <li><a href="#reset">工場出荷状態に戻す</a></li>
+    </ol>
+  </nav>
+
+  <section id="start">
+    <h2>1. まずは挿すだけ(初期設定)</h2>
+    <p>USB-Cケーブルでパソコンにつなぐと、すぐに使えます。ドライバーのインストールは不要です。</p>
+    <figure>
+      <svg viewBox="0 0 560 250" role="img" aria-label="MACROPAD 4 のキー配置:左からK1、K2、K3、K4、右端にノブ">
+        <rect x="10" y="30" width="540" height="200" rx="18" fill="#e9edf1" stroke="#b9c2cc" stroke-width="2"/>
+        <rect x="200" y="30" width="110" height="10" fill="#b9c2cc"/>
+        <text x="255" y="22" font-size="13" text-anchor="middle" fill="#57606a">USB-C(奥側)</text>
+        <g font-family="sans-serif" text-anchor="middle">
+          <g><rect x="40" y="95" width="90" height="90" rx="10" fill="#fff" stroke="#8c959f" stroke-width="2"/><text x="85" y="135" font-size="22" font-weight="700" fill="#1f2328">K1</text><text x="85" y="160" font-size="13" fill="#57606a">元に戻す</text></g>
+          <g><rect x="137" y="95" width="90" height="90" rx="10" fill="#fff" stroke="#8c959f" stroke-width="2"/><text x="182" y="135" font-size="22" font-weight="700" fill="#1f2328">K2</text><text x="182" y="160" font-size="13" fill="#57606a">やり直し</text></g>
+          <g><rect x="234" y="95" width="90" height="90" rx="10" fill="#fff" stroke="#8c959f" stroke-width="2"/><text x="279" y="135" font-size="22" font-weight="700" fill="#1f2328">K3</text><text x="279" y="160" font-size="13" fill="#57606a">コピー</text></g>
+          <g><rect x="331" y="95" width="90" height="90" rx="10" fill="#fff" stroke="#8c959f" stroke-width="2"/><text x="376" y="135" font-size="22" font-weight="700" fill="#1f2328">K4</text><text x="376" y="160" font-size="13" fill="#57606a">貼り付け</text></g>
+          <g><circle cx="478" cy="140" r="42" fill="#c8a050" stroke="#8a6d2f" stroke-width="2"/><text x="478" y="136" font-size="17" font-weight="700" fill="#fff">ノブ</text><text x="478" y="156" font-size="11.5" fill="#fff">回す/押す</text></g>
+        </g>
+      </svg>
+      <figcaption>キーの呼び名(このガイドでは左から K1〜K4、右端をノブと呼びます)</figcaption>
+    </figure>
+    <table>
+      <tr><th>場所</th><th>初期設定(Windows向け)</th></tr>
+      <tr><td>K1</td><td>元に戻す(<kbd>Ctrl</kbd>+<kbd>Z</kbd>)</td></tr>
+      <tr><td>K2</td><td>やり直し(<kbd>Ctrl</kbd>+<kbd>Y</kbd>)</td></tr>
+      <tr><td>K3</td><td>コピー(<kbd>Ctrl</kbd>+<kbd>C</kbd>)</td></tr>
+      <tr><td>K4</td><td>貼り付け(<kbd>Ctrl</kbd>+<kbd>V</kbd>)</td></tr>
+      <tr><td>ノブを回す</td><td>音量 下げる/上げる</td></tr>
+      <tr><td>ノブを押す</td><td>ミュート</td></tr>
+    </table>
+    <div class="note info"><b>Macをお使いの方へ:</b>初期設定は Windows の <kbd>Ctrl</kbd> キーです。Mac で使う場合は、<a href="#combo">3章</a>の方法で <kbd>⌘</kbd>(Command)に変えてください(1キー30秒ほどです)。</div>
+  </section>
+
+  <section id="setup">
+    <h2>2. 機能を変える(5分でできる設定)</h2>
+    <p>設定には無料の「<b>Vial(ヴァイアル)</b>」を使います。ブラウザ版ならインストールも不要です。</p>
+    <div class="note warn"><b>必要なもの:</b>パソコンと <b>Google Chrome</b> または <b>Microsoft Edge</b>。<br>Safari・Firefox、スマホ・iPad では設定できません(USB機器と通信する機能に対応していないため)。</div>
+    <ol class="steps">
+      <li><b class="t">MACROPAD 4 をパソコンにつなぐ</b>データ通信対応のUSB-Cケーブルでつなぎます。</li>
+      <li><b class="t">Vial を開く</b>Chrome か Edge で下のボタンを押し、表示されたページの「Start Vial」を押します。<br>
+        <a class="btn" href="https://vial.rocks/" target="_blank" rel="noopener">Vial(ブラウザ版)を開く</a>
+        <a class="btn ghost" href="https://get.vial.today/download/" target="_blank" rel="noopener">アプリ版はこちら</a></li>
+      <li><b class="t">「MACROPAD 4」を選んで「接続」</b>ブラウザが接続する機器を聞いてくるので、一覧から <b>MACROPAD 4</b> を選んで「接続」を押します。画面上部にキーの絵が出れば成功です。</li>
+      <li><b class="t">変えたいキーをクリック</b>画面上部の絵で、変えたいキー(K1〜K4、またはノブ)をクリックします。選んだキーが強調表示されます。</li>
+      <li><b class="t">割り当てたい機能をクリック</b>画面下部の一覧から、入れたいキーや機能をクリックします。上の絵の表示が変われば完了です。</li>
+    </ol>
+    <div class="note ok"><b>保存ボタンはありません。</b>クリックした瞬間に本体へ自動で保存され、すぐ使えます。パソコンを替えても、ケーブルを抜いても設定は残ります。</div>
+    <h3>ノブの設定はどこ?</h3>
+    <p>Vialの絵では、ノブは「<b>左回し</b>」「<b>右回し</b>」の2つの枠と、「<b>押す</b>」の1つのキーで表示されます。それぞれ普通のキーと同じ方法で変えられます。回す向きが逆に感じたら、左回しと右回しの中身を入れ替えてください。</p>
+    <h3>よく使う一覧のタブ</h3>
+    <table>
+      <tr><th>タブ</th><th>入っているもの</th></tr>
+      <tr><td>Basic</td><td>文字・数字・Enter・Space・矢印など、普通のキー</td></tr>
+      <tr><td>Media</td><td>音量、再生/一時停止、曲送り、画面の明るさ など</td></tr>
+      <tr><td>Layers</td><td>レイヤー切り替え(<a href="#layer">5章</a>)</td></tr>
+      <tr><td>Macro</td><td>文字列や複数の操作をまとめて1キーで実行</td></tr>
+    </table>
+  </section>
+
+  <section id="combo">
+    <h2>3. Ctrl+Z のような組み合わせキーを入れる</h2>
+    <p>ショートカット(2つ以上のキーの同時押し)は、「<b>Any</b>」キーを使って文字で入力します。</p>
+    <ol class="steps">
+      <li><b class="t">変えたいキーを選ぶ</b>上の絵で変えたいキーをクリックします。</li>
+      <li><b class="t">「Any」を選ぶ</b>下の一覧の <b>Basic</b> タブにある「<b>Any</b>」をクリックすると、入力欄が開きます。<br>(上の絵のキーをダブルクリックしても開きます)</li>
+      <li><b class="t">下の表の書き方で入力して OK</b>例:<code>C(KC_Z)</code> と入れると <kbd>Ctrl</kbd>+<kbd>Z</kbd> になります。</li>
+    </ol>
+    <table>
+      <tr><th>押したいキー</th><th>書き方</th><th>例</th></tr>
+      <tr><td><kbd>Ctrl</kbd>+キー</td><td><code>C( )</code></td><td><code>C(KC_S)</code> = Ctrl+S</td></tr>
+      <tr><td><kbd>Shift</kbd>+キー</td><td><code>S( )</code></td><td><code>S(KC_TAB)</code> = Shift+Tab</td></tr>
+      <tr><td><kbd>Alt</kbd>(Macは Option)+キー</td><td><code>A( )</code></td><td><code>A(KC_A)</code> = Alt+A</td></tr>
+      <tr><td><kbd>⌘</kbd>(Win キー)+キー</td><td><code>G( )</code></td><td><code>G(KC_Z)</code> = Mac の ⌘+Z</td></tr>
+      <tr><td>3つ同時押し</td><td>重ねて書く</td><td><code>C(S(KC_Z))</code> = Ctrl+Shift+Z</td></tr>
+    </table>
+    <div class="note info">キーの名前は <code>KC_</code> + キー名です。文字は <code>KC_A</code>〜<code>KC_Z</code>、数字は <code>KC_1</code>、Space は <code>KC_SPC</code>、Enter は <code>KC_ENT</code>、[ ] は <code>KC_LBRC</code> / <code>KC_RBRC</code> です。</div>
+    <h3>Mac に切り替えるときの書き換え例</h3>
+    <table>
+      <tr><th>場所</th><th>Mac 用の入力</th></tr>
+      <tr><td>K1 元に戻す</td><td><code>G(KC_Z)</code></td></tr>
+      <tr><td>K2 やり直し</td><td><code>G(S(KC_Z))</code></td></tr>
+      <tr><td>K3 コピー</td><td><code>G(KC_C)</code></td></tr>
+      <tr><td>K4 貼り付け</td><td><code>G(KC_V)</code></td></tr>
+    </table>
+  </section>
+
+  <section id="preset" class="preset">
+    <h2>4. 用途別おすすめ設定</h2>
+    <p>そのまま入力できる例です(Windows向け。Macは <code>C(</code> を <code>G(</code> に読み替えてください)。お使いのソフトの設定によってショートカットが違う場合は、ソフト側の表示に合わせてください。</p>
+    <h3>イラスト(CLIP STUDIO PAINT・Photoshop など)</h3>
+    <table>
+      <tr><th>場所</th><th>機能</th><th>入力</th></tr>
+      <tr><td>K1</td><td>元に戻す</td><td><code>C(KC_Z)</code></td></tr>
+      <tr><td>K2</td><td>ペン/ブラシ</td><td><code>KC_P</code> または <code>KC_B</code></td></tr>
+      <tr><td>K3</td><td>消しゴム</td><td><code>KC_E</code></td></tr>
+      <tr><td>K4</td><td>スポイト</td><td><code>KC_I</code></td></tr>
+      <tr><td>ノブ 左/右</td><td>ブラシサイズ 小/大</td><td><code>KC_LBRC</code> / <code>KC_RBRC</code></td></tr>
+      <tr><td>ノブ 押す</td><td>保存</td><td><code>C(KC_S)</code></td></tr>
+    </table>
+    <h3>オンライン会議(Zoom・Teams)</h3>
+    <table>
+      <tr><th>場所</th><th>機能</th><th>入力</th></tr>
+      <tr><td>K1</td><td>Zoom マイクのオン/オフ</td><td><code>A(KC_A)</code></td></tr>
+      <tr><td>K2</td><td>Zoom カメラのオン/オフ</td><td><code>A(KC_V)</code></td></tr>
+      <tr><td>K3</td><td>Teams マイクのオン/オフ</td><td><code>C(S(KC_M))</code></td></tr>
+      <tr><td>K4</td><td>Teams カメラのオン/オフ</td><td><code>C(S(KC_O))</code></td></tr>
+      <tr><td>ノブ</td><td>音量(初期設定のまま)</td><td>—</td></tr>
+    </table>
+    <h3>動画視聴・作業用</h3>
+    <table>
+      <tr><th>場所</th><th>機能</th><th>入力</th></tr>
+      <tr><td>K1</td><td>前の曲</td><td><code>KC_MPRV</code></td></tr>
+      <tr><td>K2</td><td>再生/一時停止</td><td><code>KC_MPLY</code></td></tr>
+      <tr><td>K3</td><td>次の曲</td><td><code>KC_MNXT</code></td></tr>
+      <tr><td>K4</td><td>デスクトップを表示(Win)</td><td><code>G(KC_D)</code></td></tr>
+      <tr><td>ノブ 左/右</td><td>マウスのスクロール 上/下</td><td><code>KC_WH_U</code> / <code>KC_WH_D</code></td></tr>
+    </table>
+  </section>
+
+  <section id="layer">
+    <h2>5. 応用:レイヤー(1台で4通り)</h2>
+    <p>MACROPAD 4 には設定を4セット(レイヤー0〜3)保存できます。たとえば「イラスト用」と「会議用」を1台に入れて切り替えられます。</p>
+    <ol class="steps">
+      <li><b class="t">切り替え用のキーを決める</b>例:ノブを押すとレイヤーが切り替わるようにする場合、ノブの「押す」を選び、<b>Layers</b> タブから <code>TG(1)</code> を選びます(押すたびにレイヤー0⇔1)。</li>
+      <li><b class="t">レイヤー1の中身を設定する</b>Vial の絵の左上にあるレイヤー番号で「1」を選び、2章と同じ方法でキーを設定します。</li>
+    </ol>
+    <div class="note warn">レイヤー1の中で、切り替え用のキー(上の例ではノブの「押す」)は <code>▽</code>(KC_TRNS=透過)のままにしてください。ここを別の機能にすると、レイヤー0に戻れなくなります。</div>
+    <table>
+      <tr><th>入力</th><th>動き</th></tr>
+      <tr><td><code>TG(1)</code></td><td>押すたびにレイヤー1のオン/オフを切り替える</td></tr>
+      <tr><td><code>MO(1)</code></td><td>押している間だけレイヤー1になる</td></tr>
+    </table>
+  </section>
+
+  <section id="trouble">
+    <h2>6. 困ったときは</h2>
+    <details>
+      <summary>Vial で「MACROPAD 4」が一覧に出てこない</summary>
+      <ul>
+        <li>ブラウザが <b>Chrome か Edge</b> か確認してください(Safari・Firefox は非対応)。</li>
+        <li>充電専用のUSBケーブルでは通信できません。<b>データ通信対応</b>のケーブルを使ってください。</li>
+        <li>別のUSBポートに挿し直し、Vial のページを再読み込みしてください。</li>
+        <li>Linux をお使いの方は、<a href="https://get.vial.today/manual/linux-udev.html" target="_blank" rel="noopener">Vial公式の udev 設定手順</a>が必要です。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>「Unlock(ロック解除)」を求められた</summary>
+      <p>一部の設定を変えるときに表示される安全のための確認です。<b>K1 と K4 を同時に押したまま</b>、画面のゲージが満タンになるまで待ってください。</p>
+    </details>
+    <details>
+      <summary>ノブの回す向きが逆</summary>
+      <p>Vial で「左回し」と「右回し」の中身を入れ替えてください(2章)。</p>
+    </details>
+    <details>
+      <summary>ショートカットが効かない/違う動きをする</summary>
+      <ul>
+        <li>使っているソフトのショートカット設定を確認してください。ソフトによって割り当てが違います。</li>
+        <li>Mac の場合は <code>C(</code>(Ctrl)ではなく <code>G(</code>(⌘)で入力してください。</li>
+        <li>日本語入力がオンだと、文字キーの単押し(例:<code>KC_E</code>)がソフトに届かないことがあります。半角英数に切り替えてお試しください。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>1つのキーだけ反応しない</summary>
+      <p>キーキャップを持って真上に軽く引き、もう一度まっすぐ押し込んでください。キースイッチの差し込みが浅いと反応しないことがあります。</p>
+    </details>
+  </section>
+
+  <section id="reset">
+    <h2>7. 工場出荷状態に戻す</h2>
+    <p>設定がわからなくなったら、いつでも最初の状態に戻せます。</p>
+    <ol class="steps">
+      <li><b class="t">ケーブルを抜く</b></li>
+      <li><b class="t">K1(いちばん左のキー)を押したまま、ケーブルを挿す</b>パソコンに「RPI-RP2」というドライブが表示されます。</li>
+      <li><b class="t">K1 を離し、ケーブルを抜いて挿し直す</b>設定がすべて初期設定(1章の表)に戻ります。</li>
+    </ol>
+    <div class="note info">ファームウェア自体を書き直す必要が出た場合は、2の状態(RPI-RP2 ドライブが出た状態)で、<a href="firmware/electricwork_macropad4_vial.uf2" download>ファームウェア(UF2ファイル)</a>をそのドライブにドラッグ&ドロップしてください。自動で再起動して完了です。</div>
+  </section>
+
+  <footer>
+    electricwork MACROPAD 4 ・ 設定ツール:<a href="https://get.vial.today/" target="_blank" rel="noopener">Vial</a>(オープンソース)
+  </footer>
+</main>
+</body>
+</html>

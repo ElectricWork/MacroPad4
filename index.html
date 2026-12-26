@@ -141,7 +141,7 @@
     <table>
       <tr><th>タブ</th><th>入っているもの</th></tr>
       <tr><td>Basic</td><td>文字・数字・Enter・Space・矢印など、普通のキー</td></tr>
-      <tr><td>Media</td><td>音量、再生/一時停止、曲送り、画面の明るさ など</td></tr>
+      <tr><td>App, Media and Mouse</td><td>音量、再生/一時停止、曲送り、マウス操作 など</td></tr>
       <tr><td>Layers</td><td>レイヤー切り替え(<a href="#layer">5章</a>)</td></tr>
       <tr><td>Macro</td><td>文字列や複数の操作をまとめて1キーで実行</td></tr>
     </table>
@@ -149,44 +149,47 @@
 
   <section id="combo">
     <h2>3. Ctrl+Z のような組み合わせキーを入れる</h2>
-    <p>ショートカット(2つ以上のキーの同時押し)は、「<b>Any</b>」キーを使って文字で入力します。</p>
+    <p>ショートカット(2つ以上のキーの同時押し)は、「<b>Any</b>」キーを使って文字で入力します。入力欄は Vial の表示に合わせて <code>LGUI(KC_Z)</code> のような形で書きます。</p>
     <ol class="steps">
       <li><b class="t">変えたいキーを選ぶ</b>上の絵で変えたいキーをクリックします。</li>
       <li><b class="t">「Any」を選ぶ</b>下の一覧の <b>Basic</b> タブにある「<b>Any</b>」をクリックすると、入力欄が開きます。<br>(上の絵のキーをダブルクリックしても開きます)</li>
-      <li><b class="t">下の表の書き方で入力して OK</b>例:<code>C(KC_Z)</code> と入れると <kbd>Ctrl</kbd>+<kbd>Z</kbd> になります。</li>
+      <li><b class="t">下の表の書き方で入力して OK</b>例:<code>LCTL(KC_Z)</code> と入れると <kbd>Ctrl</kbd>+<kbd>Z</kbd> になります。</li>
     </ol>
     <table>
       <tr><th>押したいキー</th><th>書き方</th><th>例</th></tr>
-      <tr><td><kbd>Ctrl</kbd>+キー</td><td><code>C( )</code></td><td><code>C(KC_S)</code> = Ctrl+S</td></tr>
-      <tr><td><kbd>Shift</kbd>+キー</td><td><code>S( )</code></td><td><code>S(KC_TAB)</code> = Shift+Tab</td></tr>
-      <tr><td><kbd>Alt</kbd>(Macは Option)+キー</td><td><code>A( )</code></td><td><code>A(KC_A)</code> = Alt+A</td></tr>
-      <tr><td><kbd>⌘</kbd>(Win キー)+キー</td><td><code>G( )</code></td><td><code>G(KC_Z)</code> = Mac の ⌘+Z</td></tr>
-      <tr><td>3つ同時押し</td><td>重ねて書く</td><td><code>C(S(KC_Z))</code> = Ctrl+Shift+Z</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+キー</td><td><code>LCTL( )</code></td><td><code>LCTL(KC_S)</code> = Ctrl+S</td></tr>
+      <tr><td><kbd>Shift</kbd>+キー</td><td><code>LSFT( )</code></td><td><code>LSFT(KC_TAB)</code> = Shift+Tab</td></tr>
+      <tr><td><kbd>Alt</kbd>(Macは Option)+キー</td><td><code>LALT( )</code></td><td><code>LALT(KC_A)</code> = Alt+A</td></tr>
+      <tr><td><kbd>⌘</kbd>(Win キー)+キー</td><td><code>LGUI( )</code></td><td><code>LGUI(KC_Z)</code> = Mac の ⌘+Z</td></tr>
+      <tr><td>3つ同時押し</td><td>重ねて書く</td><td><code>LCTL(LSFT(KC_Z))</code> = Ctrl+Shift+Z</td></tr>
     </table>
+    <div class="note warn"><b>すでに組み合わせが入っているキーの場合:</b>キーの絵は、上側に <b>LGui</b>(⌘)や <b>LCtl</b>(Ctrl)、内側の四角に文字が表示されます。<br>
+      ・<b>内側の文字</b>をクリック → 文字だけが変わります(例:<code>KC_A</code> と入れると ⌘+A のまま文字だけ A に)<br>
+      ・<b>上側の LGui などの部分</b>をクリック → キー全体を入れ直せます(<code>LCTL(KC_A)</code> などはこちらで入力)</div>
     <div class="note info">キーの名前は <code>KC_</code> + キー名です。文字は <code>KC_A</code>〜<code>KC_Z</code>、数字は <code>KC_1</code>、Space は <code>KC_SPC</code>、Enter は <code>KC_ENT</code>、[ ] は <code>KC_LBRC</code> / <code>KC_RBRC</code> です。</div>
-    <div class="note info">Mac 用(レイヤー1)には <code>G( )</code>、Windows 用(レイヤー0)には <code>C( )</code> を使うのが基本です。</div>
+    <div class="note info">Mac 用(レイヤー1)には <code>LGUI( )</code>、Windows 用(レイヤー0)には <code>LCTL( )</code> を使うのが基本です。</div>
   </section>
 
   <section id="preset" class="preset">
     <h2>4. 用途別おすすめ設定</h2>
-    <p>そのまま入力できる例です。Windows はレイヤー0に、Mac はレイヤー1に、<code>C(</code> を <code>G(</code> に読み替えて入力してください(Zoom・Teams の Mac 版はショートカットが異なります)。お使いのソフトの設定によってショートカットが違う場合は、ソフト側の表示に合わせてください。</p>
+    <p>そのまま入力できる例です。Windows はレイヤー0に、Mac はレイヤー1に、<code>LCTL(</code> を <code>LGUI(</code> に読み替えて入力してください(Zoom・Teams の Mac 版はショートカットが異なります)。お使いのソフトの設定によってショートカットが違う場合は、ソフト側の表示に合わせてください。</p>
     <h3>イラスト(CLIP STUDIO PAINT・Photoshop など)</h3>
     <table>
       <tr><th>場所</th><th>機能</th><th>入力</th></tr>
-      <tr><td>K1</td><td>元に戻す</td><td><code>C(KC_Z)</code></td></tr>
+      <tr><td>K1</td><td>元に戻す</td><td><code>LCTL(KC_Z)</code></td></tr>
       <tr><td>K2</td><td>ペン/ブラシ</td><td><code>KC_P</code> または <code>KC_B</code></td></tr>
       <tr><td>K3</td><td>消しゴム</td><td><code>KC_E</code></td></tr>
       <tr><td>K4</td><td>スポイト</td><td><code>KC_I</code></td></tr>
       <tr><td>ノブ 左/右</td><td>ブラシサイズ 小/大</td><td><code>KC_LBRC</code> / <code>KC_RBRC</code></td></tr>
-      <tr><td>ノブ 押す</td><td>保存</td><td><code>C(KC_S)</code></td></tr>
+      <tr><td>ノブ 押す</td><td>保存</td><td><code>LCTL(KC_S)</code></td></tr>
     </table>
     <h3>オンライン会議(Zoom・Teams)</h3>
     <table>
       <tr><th>場所</th><th>機能</th><th>入力</th></tr>
-      <tr><td>K1</td><td>Zoom マイクのオン/オフ</td><td><code>A(KC_A)</code></td></tr>
-      <tr><td>K2</td><td>Zoom カメラのオン/オフ</td><td><code>A(KC_V)</code></td></tr>
-      <tr><td>K3</td><td>Teams マイクのオン/オフ</td><td><code>C(S(KC_M))</code></td></tr>
-      <tr><td>K4</td><td>Teams カメラのオン/オフ</td><td><code>C(S(KC_O))</code></td></tr>
+      <tr><td>K1</td><td>Zoom マイクのオン/オフ</td><td><code>LALT(KC_A)</code></td></tr>
+      <tr><td>K2</td><td>Zoom カメラのオン/オフ</td><td><code>LALT(KC_V)</code></td></tr>
+      <tr><td>K3</td><td>Teams マイクのオン/オフ</td><td><code>LCTL(LSFT(KC_M))</code></td></tr>
+      <tr><td>K4</td><td>Teams カメラのオン/オフ</td><td><code>LCTL(LSFT(KC_O))</code></td></tr>
       <tr><td>ノブ</td><td>音量(初期設定のまま)</td><td>—</td></tr>
     </table>
     <h3>動画視聴・作業用</h3>
@@ -195,7 +198,7 @@
       <tr><td>K1</td><td>前の曲</td><td><code>KC_MPRV</code></td></tr>
       <tr><td>K2</td><td>再生/一時停止</td><td><code>KC_MPLY</code></td></tr>
       <tr><td>K3</td><td>次の曲</td><td><code>KC_MNXT</code></td></tr>
-      <tr><td>K4</td><td>デスクトップを表示(Win)</td><td><code>G(KC_D)</code></td></tr>
+      <tr><td>K4</td><td>デスクトップを表示(Win)</td><td><code>LGUI(KC_D)</code></td></tr>
       <tr><td>ノブ 左/右</td><td>マウスのスクロール 上/下</td><td><code>KC_WH_U</code> / <code>KC_WH_D</code></td></tr>
     </table>
   </section>

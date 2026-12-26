@@ -92,7 +92,7 @@
 
   <section id="start">
     <h2>1. まずは挿すだけ(初期設定)</h2>
-    <p>USB-Cケーブルでパソコンにつなぐと、すぐに使えます。ドライバーのインストールは不要です。</p>
+    <p>USB-Cケーブルでパソコンにつなぐと、すぐに使えます。ドライバーのインストールは不要です。<br><b>Windows と Mac を自動で見分けて</b>、それぞれに合ったショートカットに切り替わります。</p>
     <figure>
       <svg viewBox="0 0 560 250" role="img" aria-label="MACROPAD 4 のキー配置:左からK1、K2、K3、K4、右端にノブ">
         <rect x="10" y="30" width="540" height="200" rx="18" fill="#e9edf1" stroke="#b9c2cc" stroke-width="2"/>
@@ -109,15 +109,15 @@
       <figcaption>キーの呼び名(このガイドでは左から K1〜K4、右端をノブと呼びます)</figcaption>
     </figure>
     <table>
-      <tr><th>場所</th><th>初期設定(Windows向け)</th></tr>
-      <tr><td>K1</td><td>元に戻す(<kbd>Ctrl</kbd>+<kbd>Z</kbd>)</td></tr>
-      <tr><td>K2</td><td>やり直し(<kbd>Ctrl</kbd>+<kbd>Y</kbd>)</td></tr>
-      <tr><td>K3</td><td>コピー(<kbd>Ctrl</kbd>+<kbd>C</kbd>)</td></tr>
-      <tr><td>K4</td><td>貼り付け(<kbd>Ctrl</kbd>+<kbd>V</kbd>)</td></tr>
-      <tr><td>ノブを回す</td><td>音量 下げる/上げる</td></tr>
-      <tr><td>ノブを押す</td><td>ミュート</td></tr>
+      <tr><th>場所</th><th>Windows</th><th>Mac</th></tr>
+      <tr><td>K1 元に戻す</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td><kbd>⌘</kbd>+<kbd>Z</kbd></td></tr>
+      <tr><td>K2 やり直し</td><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td><kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+      <tr><td>K3 コピー</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td><kbd>⌘</kbd>+<kbd>C</kbd></td></tr>
+      <tr><td>K4 貼り付け</td><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td><kbd>⌘</kbd>+<kbd>V</kbd></td></tr>
+      <tr><td>ノブを回す</td><td colspan="2">音量 下げる/上げる</td></tr>
+      <tr><td>ノブを押す</td><td colspan="2">ミュート</td></tr>
     </table>
-    <div class="note info"><b>Macをお使いの方へ:</b>初期設定は Windows の <kbd>Ctrl</kbd> キーです。Mac で使う場合は、<a href="#combo">3章</a>の方法で <kbd>⌘</kbd>(Command)に変えてください(1キー30秒ほどです)。</div>
+    <div class="note info"><b>しくみ:</b>Windows につなぐと<b>レイヤー0</b>、Mac につなぐと<b>レイヤー1</b>の設定が自動で使われます。設定を変えるときは、お使いのパソコンに合わせたレイヤーを変更してください(<a href="#setup">2章</a>)。</div>
   </section>
 
   <section id="setup">
@@ -130,6 +130,7 @@
         <a class="btn" href="https://vial.rocks/" target="_blank" rel="noopener">Vial(ブラウザ版)を開く</a>
         <a class="btn ghost" href="https://get.vial.today/download/" target="_blank" rel="noopener">アプリ版はこちら</a></li>
       <li><b class="t">「MACROPAD 4」を選んで「接続」</b>ブラウザが接続する機器を聞いてくるので、一覧から <b>MACROPAD 4</b> を選んで「接続」を押します。画面上部にキーの絵が出れば成功です。</li>
+      <li><b class="t">レイヤーを選ぶ</b>画面上部の「Layer」で、Windows なら <b>0</b>、Mac なら <b>1</b> を選びます。</li>
       <li><b class="t">変えたいキーをクリック</b>画面上部の絵で、変えたいキー(K1〜K4、またはノブ)をクリックします。選んだキーが強調表示されます。</li>
       <li><b class="t">割り当てたい機能をクリック</b>画面下部の一覧から、入れたいキーや機能をクリックします。上の絵の表示が変われば完了です。</li>
     </ol>
@@ -163,19 +164,12 @@
       <tr><td>3つ同時押し</td><td>重ねて書く</td><td><code>C(S(KC_Z))</code> = Ctrl+Shift+Z</td></tr>
     </table>
     <div class="note info">キーの名前は <code>KC_</code> + キー名です。文字は <code>KC_A</code>〜<code>KC_Z</code>、数字は <code>KC_1</code>、Space は <code>KC_SPC</code>、Enter は <code>KC_ENT</code>、[ ] は <code>KC_LBRC</code> / <code>KC_RBRC</code> です。</div>
-    <h3>Mac に切り替えるときの書き換え例</h3>
-    <table>
-      <tr><th>場所</th><th>Mac 用の入力</th></tr>
-      <tr><td>K1 元に戻す</td><td><code>G(KC_Z)</code></td></tr>
-      <tr><td>K2 やり直し</td><td><code>G(S(KC_Z))</code></td></tr>
-      <tr><td>K3 コピー</td><td><code>G(KC_C)</code></td></tr>
-      <tr><td>K4 貼り付け</td><td><code>G(KC_V)</code></td></tr>
-    </table>
+    <div class="note info">Mac 用(レイヤー1)には <code>G( )</code>、Windows 用(レイヤー0)には <code>C( )</code> を使うのが基本です。</div>
   </section>
 
   <section id="preset" class="preset">
     <h2>4. 用途別おすすめ設定</h2>
-    <p>そのまま入力できる例です(Windows向け。Macは <code>C(</code> を <code>G(</code> に読み替えてください)。お使いのソフトの設定によってショートカットが違う場合は、ソフト側の表示に合わせてください。</p>
+    <p>そのまま入力できる例です。Windows はレイヤー0に、Mac はレイヤー1に、<code>C(</code> を <code>G(</code> に読み替えて入力してください(Zoom・Teams の Mac 版はショートカットが異なります)。お使いのソフトの設定によってショートカットが違う場合は、ソフト側の表示に合わせてください。</p>
     <h3>イラスト(CLIP STUDIO PAINT・Photoshop など)</h3>
     <table>
       <tr><th>場所</th><th>機能</th><th>入力</th></tr>
@@ -208,16 +202,16 @@
 
   <section id="layer">
     <h2>5. 応用:レイヤー(1台で4通り)</h2>
-    <p>MACROPAD 4 には設定を4セット(レイヤー0〜3)保存できます。たとえば「イラスト用」と「会議用」を1台に入れて切り替えられます。</p>
+    <p>MACROPAD 4 には設定を4セット(レイヤー0〜3)保存できます。レイヤー0(Windows用)と1(Mac用)は自動で使われるので、<b>レイヤー2と3</b>に「会議用」などの別セットを入れて切り替えられます。</p>
     <ol class="steps">
-      <li><b class="t">切り替え用のキーを決める</b>例:ノブを押すとレイヤーが切り替わるようにする場合、ノブの「押す」を選び、<b>Layers</b> タブから <code>TG(1)</code> を選びます(押すたびにレイヤー0⇔1)。</li>
-      <li><b class="t">レイヤー1の中身を設定する</b>Vial の絵の左上にあるレイヤー番号で「1」を選び、2章と同じ方法でキーを設定します。</li>
+      <li><b class="t">切り替え用のキーを決める</b>例:ノブを押すとレイヤーが切り替わるようにする場合、いつも使うレイヤー(0か1)でノブの「押す」を選び、<b>Layers</b> タブから <code>TG(2)</code> を選びます(押すたびにレイヤー2のオン/オフ)。</li>
+      <li><b class="t">レイヤー2の中身を設定する</b>「Layer」で「2」を選び、2章と同じ方法でキーを設定します。何も入れていないキーは、いつものレイヤーの機能がそのまま使われます。</li>
     </ol>
-    <div class="note warn">レイヤー1の中で、切り替え用のキー(上の例ではノブの「押す」)は <code>▽</code>(KC_TRNS=透過)のままにしてください。ここを別の機能にすると、レイヤー0に戻れなくなります。</div>
+    <div class="note warn">レイヤー2の中で、切り替え用のキー(上の例ではノブの「押す」)は <code>▽</code>(KC_TRNS=透過)のままにしてください。ここを別の機能にすると、元のレイヤーに戻れなくなります。</div>
     <table>
       <tr><th>入力</th><th>動き</th></tr>
-      <tr><td><code>TG(1)</code></td><td>押すたびにレイヤー1のオン/オフを切り替える</td></tr>
-      <tr><td><code>MO(1)</code></td><td>押している間だけレイヤー1になる</td></tr>
+      <tr><td><code>TG(2)</code></td><td>押すたびにレイヤー2のオン/オフを切り替える</td></tr>
+      <tr><td><code>MO(2)</code></td><td>押している間だけレイヤー2になる</td></tr>
     </table>
   </section>
 
@@ -244,7 +238,7 @@
       <summary>ショートカットが効かない/違う動きをする</summary>
       <ul>
         <li>使っているソフトのショートカット設定を確認してください。ソフトによって割り当てが違います。</li>
-        <li>Mac の場合は <code>C(</code>(Ctrl)ではなく <code>G(</code>(⌘)で入力してください。</li>
+        <li>Mac で変えたのに反映されない場合は、レイヤー0ではなく<b>レイヤー1</b>を変更しているか確認してください。</li>
         <li>日本語入力がオンだと、文字キーの単押し(例:<code>KC_E</code>)がソフトに届かないことがあります。半角英数に切り替えてお試しください。</li>
       </ul>
     </details>
